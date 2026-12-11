@@ -1,6 +1,6 @@
 # BiForge — Motion design (rendu déterministe)
 
-Sortie : `BiForge_Motion_Design.mp4` — 1920×1080, 60 fps, H.264, 45 s.
+Sortie : `BiForge_Motion_Design.mp4` — 1920×1080, 60 fps, H.264, ~17 s, fond blanc.
 
 ## Relancer le rendu
 ```bash

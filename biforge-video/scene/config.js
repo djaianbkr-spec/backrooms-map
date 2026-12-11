@@ -7,16 +7,16 @@ window.CFG = {
   pages: [
     { img: '../assets/shots3/hero.png',    at: 4.0,  focus: { x: 960, y: 330, s: 1.2 } },
     { img: '../assets/shots3/tagline.png', at: 5.3,  focus: { x: 960, y: 640, s: 1.2 } },
-    { img: '../assets/shots3/tempo.png',   at: 6.9,  focus: { x: 690, y: 640, s: 1.3 } },
-    { img: '../assets/shots3/film.png',    at: 8.5,  focus: { x: 1237, y: 459, s: 1.3 } },
-    { img: '../assets/shots3/aurelia.png', at: 10.1, focus: { x: 685, y: 539, s: 1.3 } },
-    { img: '../assets/shots3/nocturne.png',at: 11.7, focus: { x: 1237, y: 611, s: 1.3 } },
+    { img: '../assets/shots3/tempo.png',   at: 6.9,  focus: { x: 690, y: 640, s: 1.42 } },
+    { img: '../assets/shots3/film.png',    at: 8.5,  focus: { x: 1237, y: 459, s: 1.42 } },
+    { img: '../assets/shots3/aurelia.png', at: 10.1, focus: { x: 685, y: 539, s: 1.42 } },
+    { img: '../assets/shots3/nocturne.png',at: 11.7, focus: { x: 1237, y: 611, s: 1.42 } },
     { img: '../assets/shots3/cta.png',     at: 13.1, focus: { x: 960, y: 474, s: 1.15 } },
   ],
   moveDur: 1.05,
 
   T: {
-    logoIn: 0.25, sweep: 1.2, logoOut: 2.55, browserIn: 2.75,
+    logoIn: 0.25, sweep: 1.2, logoOut: 2.55, browserIn: -9,
     waveStart: 13.4, waveEnd: 15.7,
     camToEmail: 13.9, camToEmailEnd: 16.6,
     cursorShow: 15.3, cursorAtEmail: 17.0, click1: 17.55,
@@ -41,7 +41,7 @@ Nous sommes actuellement à la recherche d'un studio pour concevoir notre nouvea
 
 Nous aimerions obtenir un site moderne, élégant et performant, avec une identité visuelle forte.
 
-Notre budget se situe autour de 5 000 €.
+Notre budget se situe autour de 600 €.
 
 Serait-il possible d'échanger ensemble afin de discuter de notre projet et d'obtenir un premier devis ?
 

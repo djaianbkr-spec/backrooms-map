@@ -1,7 +1,11 @@
 /* Rendu 100 % déterministe : tout l'état visuel est une fonction pure du temps t (render(t)). */
 (() => {
 const C = window.CFG, T = C.T;
-window.DURATION = C.DURATION;
+// Time-warp : segments [début scène, fin scène, vitesse]. La vidéo démarre directement sur le site (sans intro logo).
+const WARP = [[3.9,13.1,3.0],[13.1,17.65,2.7],[17.65,19.95,2.6],[19.95,21.8,2.3],[21.8,30.2,2.7],[30.2,33.3,2.7],[33.3,36.0,2.5],[36.0,41.0,1.7],[41.0,45.0,2.0]];
+const WARPV = []; { let v = 0; for (const [a, b, k] of WARP) { WARPV.push([a, b, k, v]); v += (b - a) / k; } window.DURATION = +v.toFixed(4); }
+const warp = vt => { for (const [a, b, k, v0] of WARPV) { const d = (b - a) / k; if (vt <= v0 + d) return a + (vt - v0) * k; } return 45; };
+let SPEED = 1;
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -193,12 +197,12 @@ function render(t) {
   const bBlur = (1 - pe) * 10 + depth * 13 + ou * 9;
   el.browser.style.transformOrigin = '50% 100%';
   el.browser.style.transform = `translateY(${((1 - pe) * 230).toFixed(2)}px) rotateX(${((1 - pe) * 26).toFixed(2)}deg) scale(${bScale.toFixed(4)})`;
-  el.browser.style.opacity = (Math.pow(pe, 0.6) * (1 - 0.72 * ou)).toFixed(4);
-  el.browser.style.filter = `blur(${bBlur.toFixed(2)}px) brightness(${(1 - 0.42 * depth - 0.2 * ou).toFixed(3)})`;
+  el.browser.style.opacity = (Math.pow(pe, 0.6) * (1 - 0.85 * ou)).toFixed(4);
+  el.browser.style.filter = `blur(${bBlur.toFixed(2)}px) brightness(${(1 - 0.05 * depth).toFixed(3)})`;
 
   // bande de captures (flou directionnel proportionnel à la vitesse)
   const pos = scrollPos(t), pos2 = scrollPos(t - 1 / 240);
-  const vel = Math.abs(pos - pos2) * 240 * 844; // px/s
+  const vel = Math.abs(pos - pos2) * 240 * 844 * SPEED; // px/s (vidéo)
   strip.style.transform = `translate3d(0,${(-pos * 844).toFixed(2)}px,0)`;
   const mb = Math.min(22, vel / 120);
   if (mb > 0.4) { mbg.setAttribute('stdDeviation', `0 ${mb.toFixed(2)}`); strip.style.filter = 'url(#mb)'; } else strip.style.filter = 'none';
@@ -297,7 +301,7 @@ function render(t) {
   $('mReply').style.opacity = seg(t, T.mainOpen + 0.1, T.mainOpen + 0.7);
 
   /* --- fond sombre derrière les fenêtres --- */
-  el.dim.style.background = `rgba(6,8,10,${(0.10 * depth).toFixed(3)})`;
+  el.dim.style.background = `rgba(246,247,250,${(0.42 * depth + 0.25 * ou).toFixed(3)})`;
 
   /* --- OUTRO --- */
   const oi = seg(t, T.outroLogo, T.outroLogo + 1.9, e_expoOut);
@@ -328,11 +332,11 @@ function render(t) {
   });
 }
 
-window.seek = t => { render(t); };
+window.seek = vt => { SPEED = (warp(vt + 1/480) - warp(vt)) * 480; render(warp(vt)); };
 window.__ready = async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
-  render(0);
+  render(3.9);
 };
-render(0);
+render(3.9);
 })();
