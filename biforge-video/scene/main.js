@@ -2,13 +2,14 @@
 (() => {
 const C = window.CFG, T = C.T;
 // Time-warp : segments [début scène, fin scène, vitesse]. La vidéo démarre directement sur le site (sans intro logo).
-const WARP = [[3.9,13.1,3.0],[13.1,17.65,2.7],[17.65,19.95,2.6],[19.95,21.8,2.3],[21.8,30.2,2.7],[30.2,33.3,2.7],[33.3,36.0,2.5],[36.0,41.0,1.7],[41.0,45.0,2.0]];
+const WARP = [[0,2.6,1.15],[2.6,5.3,1.45],[5.3,7.15,2.6],[7.15,9.55,2.6],[9.55,11.4,2.3],[11.4,19.8,2.7],[19.8,22.9,2.7],[22.9,25.6,2.5],[25.6,30.6,1.7],[30.6,34.6,2.0]];
 const WARPV = []; { let v = 0; for (const [a, b, k] of WARP) { WARPV.push([a, b, k, v]); v += (b - a) / k; } window.DURATION = +v.toFixed(4); }
-const warp = vt => { for (const [a, b, k, v0] of WARPV) { const d = (b - a) / k; if (vt <= v0 + d) return a + (vt - v0) * k; } return 45; };
+const warp = vt => { for (const [a, b, k, v0] of WARPV) { const d = (b - a) / k; if (vt <= v0 + d) return a + (vt - v0) * k; } return C.DURATION; };
 let SPEED = 1;
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, k) => a + (b - a) * k;
+const setSweep = (node, prog) => { node.style.opacity = (prog > 0 && prog < 1) ? 1 : 0; const p = -30 + prog * 160; const g = `linear-gradient(105deg,transparent ${p - 20}%,#000 ${p}%,transparent ${p + 20}%)`; node.style.webkitMaskImage = g; node.style.maskImage = g; };
 const E = n => gsap.parseEase(n);
 const e_expoOut = E('expo.out'), e_p3io = E('power3.inOut'), e_p2io = E('power2.inOut'), e_p3in = E('power3.in'),
       e_p3out = E('power3.out'), e_back = E('back.out(1.25)'), e_sine = E('sine.inOut'), e_p4out = E('power4.out');
@@ -58,7 +59,7 @@ const SX = 1500 / 1920; // facteur capture → fenêtre navigateur
 const toStage = (x, y) => [210 + x * SX, 144 + y * SX];
 function viewFor(px, py, s, sx = 960, sy = 540) { return { s, x: -s * (px - 960) + (sx - 960), y: -s * (py - 540) + (sy - 540) }; }
 const lerpView = (a, b, k) => ({ s: lerp(a.s, b.s, k), x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) });
-const V0 = { s: 1.0, x: 0, y: 0 };
+const viewCover = viewFor(960, 566, 1.3); const V0 = viewCover;
 const pageViews = C.pages.map(p => { const [px, py] = toStage(p.focus.x, p.focus.y); return viewFor(px, py, p.focus.s); });
 const emailC = [C.email.x + C.email.w / 2, C.email.y + C.email.h / 2];
 const [epx, epy] = toStage(emailC[0], emailC[1]);
@@ -81,7 +82,7 @@ function camAt(t) {
   const lastDwell = lerpView(v, v, 0);
   if (t >= T.camToEmail) {
     const k = seg(t, T.camToEmail, T.camToEmailEnd, e_p3io);
-    const from = pageViews[pageViews.length - 1];
+    const from = viewCover;
     const f2 = { s: from.s * 1.025, x: from.x, y: from.y };
     v = lerpView(f2, viewEmail, k);
     if (t > T.camToEmailEnd) { const d = clamp((t - T.camToEmailEnd) / 3); v = { s: v.s * (1 + 0.02 * d), x: v.x, y: v.y }; }
@@ -177,9 +178,8 @@ function render(t) {
   el.logoA.style.transform = `translateY(${(-lo * 70).toFixed(2)}px) scale(${ls.toFixed(4)})`;
   el.logoA.style.filter = lblur > 0.15 ? `blur(${lblur.toFixed(2)}px)` : 'none';
   el.logoA.style.display = (t > T.logoOut + 1.1) ? 'none' : 'block';
-  const sw = seg(t, T.sweep, T.sweep + 1.35, e_p3io);
-  el.logoA.querySelector('.sweep').style.backgroundPosition = `${(100 - sw * 100).toFixed(2)}% 0`;
-  el.logoA.querySelector('.sweep').style.opacity = (sw > 0 && sw < 1) ? 1 : 0;
+  const sw = seg(t, T.sweep, T.sweep + 1.4, e_sine);
+  setSweep(el.logoA.querySelector('.sweep'), sw);
   el.glow.style.opacity = (0.9 * pin * (1 - lo) * (0.8 + 0.2 * Math.sin(t * 2))).toFixed(3);
 
   /* --- NAVIGATEUR --- */
@@ -312,8 +312,7 @@ function render(t) {
   el.logoB.style.transform = `scale(${((1.07 - 0.07 * oi + 0.03 * seg(t, T.outroLogo, C.DURATION)) * breathe * 0.82).toFixed(4)})`;
   el.logoB.style.filter = (1 - oi) * 24 > 0.15 ? `blur(${((1 - oi) * 24).toFixed(2)}px)` : 'none';
   el.logoB.style.display = t < T.outroLogo - 0.1 ? 'none' : 'block';
-  const sB = el.logoB.querySelector('.sweep');
-  sB.style.backgroundPosition = `${(100 - osw * 100).toFixed(2)}% 0`; sB.style.opacity = (osw > 0 && osw < 1) ? 1 : 0;
+  setSweep(el.logoB.querySelector('.sweep'), osw);
   if (t >= T.outroLogo - 0.1) el.glow.style.opacity = (0.9 * oi * (1 - fin) * (0.85 + 0.15 * Math.sin(t * 1.6))).toFixed(3);
 
   /* --- curseur + clics --- */
@@ -332,11 +331,12 @@ function render(t) {
   });
 }
 
+window.__render = render;
 window.seek = vt => { SPEED = (warp(vt + 1/480) - warp(vt)) * 480; render(warp(vt)); };
 window.__ready = async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
-  render(3.9);
+  render(0);
 };
-render(3.9);
+render(0);
 })();

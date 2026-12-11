@@ -1,33 +1,25 @@
 // Configuration de la scène : timing, captures utilisées, textes.
 window.CFG = {
   FPS: 60,
-  DURATION: 45.0,
+  DURATION: 34.6,
 
   // Captures réelles de biforge.fr (1920×1080). focus = point d'intérêt (px viewport 1920×1080) + zoom caméra
-  pages: [
-    { img: '../assets/shots3/hero.png',    at: 4.0,  focus: { x: 960, y: 330, s: 1.2 } },
-    { img: '../assets/shots3/tagline.png', at: 5.3,  focus: { x: 960, y: 640, s: 1.2 } },
-    { img: '../assets/shots3/tempo.png',   at: 6.9,  focus: { x: 690, y: 640, s: 1.42 } },
-    { img: '../assets/shots3/film.png',    at: 8.5,  focus: { x: 1237, y: 459, s: 1.42 } },
-    { img: '../assets/shots3/aurelia.png', at: 10.1, focus: { x: 685, y: 539, s: 1.42 } },
-    { img: '../assets/shots3/nocturne.png',at: 11.7, focus: { x: 1237, y: 611, s: 1.42 } },
-    { img: '../assets/shots3/cta.png',     at: 13.1, focus: { x: 960, y: 474, s: 1.15 } },
-  ],
+  pages: [],
   moveDur: 1.05,
 
   T: {
-    logoIn: 0.25, sweep: 1.2, logoOut: 2.55, browserIn: -9,
-    waveStart: 13.4, waveEnd: 15.7,
-    camToEmail: 13.9, camToEmailEnd: 16.6,
-    cursorShow: 15.3, cursorAtEmail: 17.0, click1: 17.55,
-    mailOpen: 17.65, mailOpenEnd: 19.45,
-    subjClick: 19.95, subjType: 20.3, subjTypeEnd: 21.3,
-    bodyClick: 21.8, bodyType: 22.1, bodyTypeEnd: 29.7,
-    sendMove: 30.2, sendClick: 31.05, sendEnd: 32.7,
-    notifIn: 33.3, notifClick: 34.6, mainOpen: 34.75, mainOpenEnd: 36.0,
-    readStart: 36.0, readEnd: 39.2,
-    mailOut: 41.0, mailOutEnd: 42.1,
-    outroLogo: 41.9,
+    logoIn: 0.25, sweep: 1.0, logoOut: 2.55, browserIn: -9,
+    waveStart: 2.6, waveEnd: 5.3,
+    camToEmail: 3.5, camToEmailEnd: 6.2,
+    cursorShow: 4.9, cursorAtEmail: 6.6, click1: 7.15,
+    mailOpen: 7.25, mailOpenEnd: 9.05,
+    subjClick: 9.55, subjType: 9.9, subjTypeEnd: 10.9,
+    bodyClick: 11.4, bodyType: 11.7, bodyTypeEnd: 19.3,
+    sendMove: 19.8, sendClick: 20.65, sendEnd: 22.3,
+    notifIn: 22.9, notifClick: 24.2, mainOpen: 24.35, mainOpenEnd: 25.6,
+    readStart: 25.6, readEnd: 28.8,
+    mailOut: 30.6, mailOutEnd: 31.7,
+    outroLogo: 31.5,
   },
 
   // position de l'adresse e-mail sur la vraie capture « contact » (px viewport 1920×1080)
